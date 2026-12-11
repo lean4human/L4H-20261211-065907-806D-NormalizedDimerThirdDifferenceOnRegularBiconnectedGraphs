@@ -24,6 +24,30 @@
           "value": "本题询问归一化匹配数的三阶差分上界是否普遍成立。若答案为肯定，即可按论文附录 C 的方法对差分不等式求和，得到匹配数的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero and the last admissible index are included. A matching number below three yields no eligible index. The normalization rounds down for odd graph sizes. All sampled counts are positive and factorial parameters are nonnegative.",
+        "correspondence": {
+          "conclusion": "The third iterate of the forward difference of the natural logarithm of the product of both factorials and the matching count is nonpositive at each eligible index.",
+          "correspondence": "The finite vertex type, common degree, connected induced complements, finite matching family and support maximum translate the graph and count definitions. The factorial product, natural logarithm, three iterated unit differences and weak inequality preserve the formula.",
+          "definitions": "A dimer configuration is a matching of pairwise endpoint-disjoint edges. Normalization uses the floor of half the vertex number. The natural logarithm and unit forward difference have their standard meanings.",
+          "hypotheses": "All finite regular biconnected simple graphs are included. Each starting index is nonnegative and the last of the four sampled sizes is at most the matching number. Both bipartite and nonbipartite graphs are allowed, including graphs without a perfect matching.",
+          "reviewer": "site-review-1W_MMO8pV-CrxR0dw708G9NAH9XL9JpHc-rPotqxxig",
+          "scope": "This is the independently posed third-order question about equation two. The paper separately asks about equation one through order four on page twelve. The accepted fourth-order refutation of that separate question does not settle the present target.",
+          "source_statement": "The May 2015 arXiv version asks in the penultimate paragraph of page seventeen whether the bounds of equation two for order three are satisfied by all regular biconnected graphs. Page two specifies the normalized inequality and allowed matching indices."
+        },
+        "dependencies": "The target imports Mathlib only and uses finite graph connectivity and edge sets, natural cardinality, supremum, factorial, real logarithm and iterated forward difference. Elaboration belongs to server admission and repository CI.",
+        "domains": "Natural vertex counts, finite simple graphs, natural matching sizes and real logarithms define every quantity on the allowed range. Finite vertex labelling preserves all graph quantities.",
+        "evidence": {
+          "audit_sha256": "fe8295a6ecfaf91fdb46bbd4e47e64be3adf4b1f5eda8ed9705b2da1cab4be09",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f788d18512d9a21f9da2857287c3011c77cb2abfc5f7e6ab75df264632b23262"
+        },
+        "nonvacuity": "A cycle on six vertices is two-regular and biconnected with three edges in a maximum matching. Its index zero is allowed and all sampled matching counts are positive.",
+        "preparer": "site-publication-ad893ef86e36bd81784b1e758fc2936e039605e8",
+        "reviewer": "site-review-1W_MMO8pV-CrxR0dw708G9NAH9XL9JpHc-rPotqxxig",
+        "source_sha256": "ef8a115a44f012d95aab1739366897aa6dc65cb58771ee04eb76d05b670ed98b",
+        "target_digest": "b606952d1907e17f1492be0b5cc2b02e764642a92c36f5dc3acc2bee9fd9bb95"
+      },
       "source": {
         "authors": [
           "Paolo Butera",
@@ -36,7 +60,7 @@
         "revision": "ad893ef86e36bd81784b1e758fc2936e039605e8",
         "sha256": "ef8a115a44f012d95aab1739366897aa6dc65cb58771ee04eb76d05b670ed98b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b606952d1907e17f1492be0b5cc2b02e764642a92c36f5dc3acc2bee9fd9bb95"
     }
   }
