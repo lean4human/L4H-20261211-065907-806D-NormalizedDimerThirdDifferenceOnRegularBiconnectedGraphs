@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index condition requires at least three disjoint edges and hence six vertices. Conventions for biconnectivity of graphs with fewer than three vertices have no effect.",
+      "clause": "finite-regular-biconnected-simple-graphs",
+      "conclusion": "For every graph satisfying these premises, the normalized third difference must be nonpositive at each eligible index.",
+      "definitions": "SimpleGraph specifies undirected loop-free graphs. A common degree expresses regularity. Connectedness before and after deletion of each vertex expresses biconnectivity.",
+      "dependencies": "Mathlib supplies finite simple graphs and connectivity. Relabelling a finite graph on its finite vertex type preserves the predicates and matching counts.",
+      "hypotheses": "Regularity and biconnectivity are the premises. The class includes bipartite and nonbipartite graphs, all degrees and both parities of vertex count. Finite adjacency is decidable.",
+      "nonvacuity": "A cycle on six vertices is a regular biconnected simple graph with matching number three, permitting starting index zero.",
+      "quantifiers": "The paper asks about all regular biconnected graphs. Lean ranges over every natural vertex count and every simple graph on its finite vertex set.",
+      "scope_and_credit": "The graph class is the one specified by Butera, Federbush and Pernici in their 2015 paper on pages two and seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is exactly one empty matching. Sizes greater than half the vertex number have count zero since each edge uses two distinct vertices.",
+      "clause": "matching-count",
+      "conclusion": "The subtype cardinality equals the number of j-dimer configurations, with no multiplicity from ordering edges or choosing orientations.",
+      "definitions": "A matching is a set of unordered graph edges of cardinality j whose distinct edges share no vertices. Nat.card counts the finite subtype of such sets.",
+      "dependencies": "Mathlib finite sets, unordered pairs, edge membership and natural cardinality suffice to define the finite count.",
+      "hypotheses": "Each counted edge belongs to the simple graph edge set, which excludes diagonal pairs. Pairwise requires endpoint disjointness for every distinct pair.",
+      "nonvacuity": "Subsets of a maximum matching realize every size from zero through the maximum, so positive matching counts exist.",
+      "quantifiers": "The local sequence is defined for every natural size j and counts every admissible finite edge set, including the four sizes sampled by the difference.",
+      "scope_and_credit": "Page one of the abstract and page five after equation fifteen specify the original dimer configuration count. The Lean definition expresses this quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the maximum is below three, no start is eligible. Otherwise the interval includes zero and the maximum minus three, with all sampled sizes realizable.",
+      "clause": "matching-number-and-index-range",
+      "conclusion": "The assertion includes all eligible starting indices, including the last, and permits graphs without a perfect matching.",
+      "definitions": "The positive-count sizes form a nonempty set bounded by half the vertex number. Its supremum in the natural numbers is its attained maximum.",
+      "dependencies": "Mathlib natural-number supremum and cardinalities apply since the support is nonempty and bounded by the number of vertices.",
+      "hypotheses": "The natural number type enforces nonnegative starting index. Adding three and comparing with the maximum is equivalent to the paper range from zero to the maximum minus three.",
+      "nonvacuity": "A maximum matching and its subsets give positive counts for each size through that maximum. Every eligible index has four positive matching counts.",
+      "quantifiers": "The maximum is defined for each graph. The final quantifier covers every natural starting index whose sum with three is at most that maximum.",
+      "scope_and_credit": "Page two gives the matching number and index range. Page seventeen selects difference order three in the universal question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Odd vertex counts use their floor after division by two. The remaining factorial is one when its argument is zero. The matching number may be less than half the vertex number rounded down.",
+      "clause": "normalization-by-vertex-count",
+      "conclusion": "Inside the natural logarithm the product includes the matching-size factorial, the factorial of half the vertex number minus the size, and the matching count.",
+      "definitions": "The type Fin v has v vertices. Dividing this natural number by two gives the floor specified in equation two, independently of maximum matching size.",
+      "dependencies": "Mathlib natural division, subtraction, factorial and multiplication give the integer product, which is coerced into the reals for Real.log.",
+      "hypotheses": "All four evaluated sizes are at most the matching number and therefore at most half the vertex number. Natural subtraction has its usual nonnegative value here.",
+      "nonvacuity": "On a six-vertex cycle all four permitted sizes from zero to three have nonnegative factorial arguments and positive counts.",
+      "quantifiers": "The vertex count is that of the universally quantified graph. The normalization is evaluated at each sampled sequence size.",
+      "scope_and_credit": "The extra factorial is the defining normalization of equation two on page two. It also agrees with the normalized count in equation twenty-five on page six up to a constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last permitted start the fourth log term uses the maximum matching size. The initial start is included whenever the maximum is at least three.",
+      "clause": "third-forward-difference-bound",
+      "conclusion": "The third forward difference of the normalized logarithm is at most zero, permitting equality exactly as in equation two.",
+      "definitions": "Real.log is the natural logarithm. The unit forward difference takes the shifted term minus the original term. Its third iterate has coefficients minus one, three, minus three, and one in increasing order.",
+      "dependencies": "The frozen proposition imports Mathlib only and invokes its factorial, logarithm and iterated forward difference. Formal elaboration is reserved for server admission and repository CI.",
+      "hypotheses": "The graph premises and final index bound guarantee four positive logarithm arguments with nonnegative factorial parameters.",
+      "nonvacuity": "The six-vertex cycle and start zero satisfy the graph and index premises. Factorial positivity and the subset property give positive log arguments.",
+      "quantifiers": "The difference order is fixed to three for every graph and every eligible start. The function argument j is the sampled size and i is the evaluation index.",
+      "scope_and_credit": "The 2015 paper explicitly asks the third-order question on page seventeen. Heilmann and Lieb supply the second-order bound. The fixed Trureturing fourth-order refutation addresses equation one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f788d18512d9a21f9da2857287c3011c77cb2abfc5f7e6ab75df264632b23262",
+  "repository": "lean4human/L4H-20261211-065907-806D-NormalizedDimerThirdDifferenceOnRegularBiconnectedGraphs",
+  "reviewer_operation": "site-review-1W_MMO8pV-CrxR0dw708G9NAH9XL9JpHc-rPotqxxig",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the fixed May 2015 arXiv version, page two equation two, the count definition on page five, the normalization on page six, the third-order discussion on page nine and the explicit universal question on page seventeen. The frozen text and Lean proposition cover the graph class, exact matching count and maximum, complete admissible index range, factorial normalization and nonpositive third forward difference. The second-order theorem, special cases in Appendix B and conditional upper bounds in Appendix C leave the universal third-order question open in that version. The separate page twelve question and its recorded fourth-order refutation concern equation one.",
+  "source_digest": "ef8a115a44f012d95aab1739366897aa6dc65cb58771ee04eb76d05b670ed98b",
+  "target_id": "proposition"
+}
