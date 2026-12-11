@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-065907-806D-NormalizedDimerThirdDifferenceOnRegularBiconnectedGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the following bound valid for every finite regular biconnected simple graph $G$ and every integer $i$ with $0\\le i$ and $i+3\\le \\nu(G)$?\n\n$$\\Delta^3\\!\\left(j\\mapsto \\ln\\!\\bigl(j!\\,(n-j)!\\,N_G(j)\\bigr)\\right)(i)\\le 0.$$",
+          "title": "The normalized third-difference bound for matchings in regular biconnected graphs",
+          "value": "The question asks for a universal third-order bound on normalized matching counts. An affirmative answer would yield upper bounds on matching counts by summing the forward-difference inequality, as described in Appendix C."
+        },
+        "zh": {
+          "statement": "对每个有限正则双连通简单图 $G$，以及每个满足 $0\\le i$ 且 $i+3\\le \\nu(G)$ 的整数 $i$，下列不等式是否恒成立？\n\n$$\\Delta^3\\!\\left(j\\mapsto \\ln\\!\\bigl(j!\\,(n-j)!\\,N_G(j)\\bigr)\\right)(i)\\le 0.$$",
+          "title": "正则双连通图的归一化匹配数三阶差分上界",
+          "value": "本题询问归一化匹配数的三阶差分上界是否普遍成立。若答案为肯定，即可按论文附录 C 的方法对差分不等式求和，得到匹配数的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paolo Butera",
+          "Paul Federbush",
+          "Mario Pernici"
+        ],
+        "locator": "Page seventeen, the penultimate paragraph of Section Five. Equation Two is defined on page two in the introduction and discussed on page nine in Section Three, subsection B.",
+        "path": "README.md",
+        "prior_credit": "Butera, Federbush and Pernici proposed the third-order question and reported their finite graph tests. They credit Heilmann and Lieb for the second-order inequality.",
+        "revision": "ad893ef86e36bd81784b1e758fc2936e039605e8",
+        "sha256": "ef8a115a44f012d95aab1739366897aa6dc65cb58771ee04eb76d05b670ed98b"
+      },
+      "state": "preparing",
+      "target_digest": "b606952d1907e17f1492be0b5cc2b02e764642a92c36f5dc3acc2bee9fd9bb95"
+    }
+  }
 }
